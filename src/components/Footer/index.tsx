@@ -9,10 +9,12 @@ import {
 import { useTheme } from "../../hooks/theme";
 
 import styles from "./footer.module.scss";
+import { useLocaleText } from "../../hooks/locale";
 
 const Footer = () => {
 
     const { isDarkTheme } = useTheme();
+    const { t } = useLocaleText();
 
     return (
 
@@ -27,12 +29,11 @@ const Footer = () => {
                 <div className={styles.left}>
 
                     <h2>
-                        Vamos construir algo incrível?
+                        {t("Vamos construir algo incrível?")}
                     </h2>
 
                     <p>
-                        Estou disponível para novos desafios,
-                        projetos e oportunidades.
+                        {t("Estou disponível para novos desafios, projetos e oportunidades.")}
                     </p>
 
                 </div>
@@ -76,7 +77,7 @@ const Footer = () => {
             <div className={styles.bottom}>
 
                 © {new Date().getFullYear()} Luiz Filipe.
-                Desenvolvido com Next.js.
+                {t("Desenvolvido com Next.js.")}
 
             </div>
 

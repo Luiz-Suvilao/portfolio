@@ -10,6 +10,7 @@ import { useTheme } from "../../hooks/theme";
 import SwitchTheme from "../SwitchTheme";
 
 import styles from "./header.module.scss";
+import { useLocaleText } from "../../hooks/locale";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,6 +26,7 @@ const Header = ({
 	contactView
 }: HeaderProps) => {
 	const {isDarkTheme} = useTheme();
+	const { t, locale, switchLocale } = useLocaleText();
 
 	const headerRef = useRef<HTMLElement>(null);
 
@@ -101,7 +103,7 @@ const Header = ({
 											behavior: "smooth"
 										})}
 									>
-										Projetos
+										{t("Projetos")}
 									</button>
 								</li>
 								<li className={styles.menuItem}>
@@ -110,12 +112,12 @@ const Header = ({
 											behavior: "smooth"
 										})}
 									>
-										Sobre
+										{t("Sobre")}
 									</button>
 								</li>
 								<li className={styles.menuItem}>
 									<Link href="/contato">
-										Contato
+										{t("Contato")}
 									</Link>
 								</li>
 							</>
@@ -143,6 +145,9 @@ const Header = ({
 
 						<li className={styles.menuItem}>
 							<SwitchTheme/>
+						</li>
+						<li className={styles.menuItem}>
+							<button type="button" onClick={switchLocale} aria-label="Change language">{locale === "en" ? "PT-BR" : "EN"}</button>
 						</li>
 
 					</ul>

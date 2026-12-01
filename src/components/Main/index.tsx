@@ -6,12 +6,14 @@ import {gsap} from "gsap";
 import {useTheme} from "../../hooks/theme";
 
 import styles from "./main.module.scss";
+import { useLocaleText } from "../../hooks/locale";
 
 interface MainProps {
 	projectsRef: React.RefObject<HTMLDivElement>;
 }
 
 const Main = ({projectsRef}: MainProps) => {
+	const { t } = useLocaleText();
 
 	const {isDarkTheme} = useTheme();
 
@@ -79,7 +81,7 @@ const Main = ({projectsRef}: MainProps) => {
 				<section className={styles.left}>
 
                     <span className={styles.badge}>
-                        👋 Olá, eu sou
+                        👋 {t("Olá, eu sou")}
                     </span>
 
 					<h1 className={styles.title}>
@@ -87,15 +89,10 @@ const Main = ({projectsRef}: MainProps) => {
 					</h1>
 
 					<h2 className={styles.subtitle}>
-						Desenvolvedor Backend & Full Stack
+						{t("Desenvolvedor Backend & Full Stack")}
 					</h2>
 
-					<p className={styles.description}>
-						Desenvolvedor Full Stack com mais de 6 anos de experiência no desenvolvimento de aplicações web,
-						APIs REST e integrações entre sistemas. Tenho experiência na construção e manutenção de soluções
-						em produção, utilizando tecnologias como Laravel, .NET, React e Angular, além de ferramentas
-						como Docker e Git. Busco desenvolver soluções escaláveis, eficientes e alinhadas às necessidades
-						do negócio.
+					<p className={styles.description}>{t("Desenvolvedor Full Stack com mais de 6 anos de experiência no desenvolvimento de aplicações web, APIs REST e integrações entre sistemas. Tenho experiência na construção e manutenção de soluções em produção, utilizando tecnologias como Laravel, .NET, React e Angular, além de ferramentas como Docker e Git. Busco desenvolver soluções escaláveis, eficientes e alinhadas às necessidades do negócio.")}
 					</p>
 
 					<div className={styles.actions}>
@@ -107,7 +104,7 @@ const Main = ({projectsRef}: MainProps) => {
 								})
 							}
 						>
-							Ver Projetos
+							{t("Ver Projetos")}
 						</button>
 
 						{/*<Link href="/curriculo.pdf" target="_blank">*/}

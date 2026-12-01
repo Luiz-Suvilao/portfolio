@@ -19,10 +19,12 @@ import Input from "../../components/Input";
 import favicon from "../../public/favicon.ico";
 
 import styles from "./contact.module.scss";
+import { useLocaleText } from "../../hooks/locale";
 
 const Contato = () => {
 
     const { isDarkTheme } = useTheme();
+    const { t } = useLocaleText();
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -34,7 +36,7 @@ const Contato = () => {
     async function handleSubmit() {
 
         if (!name || !email || !message) {
-            alert("Preencha todos os campos.");
+            alert(t("Preencha todos os campos."));
             return;
         }
 
@@ -72,7 +74,7 @@ const Contato = () => {
 
         } catch {
 
-            alert("Não foi possível enviar sua mensagem.");
+                alert(t("Não foi possível enviar sua mensagem."));
 
         } finally {
 
@@ -85,7 +87,7 @@ const Contato = () => {
     return (
         <>
             <Head>
-                <title>Contato | Luiz Filipe</title>
+                <title>{t("Contato")} | Luiz Filipe</title>
                 <link
                     rel="shortcut icon"
                     href={favicon.src}
@@ -106,19 +108,15 @@ const Contato = () => {
                     <aside className={styles.left}>
 
                         <span className={styles.badge}>
-                            Disponível para oportunidades
+                            {t("Disponível para oportunidades")}
                         </span>
 
                         <h1>
-                            Vamos conversar.
+                            {t("Vamos conversar.")}
                         </h1>
 
                         <p>
-                            Estou disponível para oportunidades,
-                            freelas e novos desafios.
-                            Se você tem um projeto ou deseja
-                            conversar sobre tecnologia, entre
-                            em contato.
+                            {t("Estou disponível para oportunidades, freelas e novos desafios. Se você tem um projeto ou deseja conversar sobre tecnologia, entre em contato.")}
                         </p>
 
                         <div className={styles.info}>
@@ -135,7 +133,7 @@ const Contato = () => {
 
                                 <FaMapMarkerAlt />
 
-                                Rio de Janeiro • Brasil
+                                {t("Rio de Janeiro • Brasil")}
 
                             </span>
 
@@ -169,13 +167,13 @@ const Contato = () => {
 
                         {success && (
                             <div className={styles.success}>
-                                Mensagem enviada com sucesso 🚀
+                                {t("Mensagem enviada com sucesso 🚀")}
                             </div>
                         )}
 
                         <Input
-                            label="Nome"
-                            placeholder="Seu nome"
+                            label={t("Nome")}
+                            placeholder={t("Seu nome")}
                             type="text"
                             value={name}
                             onChange={(e) =>
@@ -185,7 +183,7 @@ const Contato = () => {
 
                         <Input
                             label="Email"
-                            placeholder="Seu email"
+                            placeholder={t("Seu email")}
                             type="email"
                             value={email}
                             onChange={(e) =>
@@ -194,11 +192,11 @@ const Contato = () => {
                         />
 
                         <label className={styles.label}>
-                            Mensagem
+                            {t("Mensagem")}
                         </label>
 
                         <textarea
-                            placeholder="Conte um pouco sobre seu projeto..."
+                            placeholder={t("Conte um pouco sobre seu projeto...")}
                             value={message}
                             onChange={(e) =>
                                 setMessage(e.target.value)
@@ -213,7 +211,7 @@ const Contato = () => {
                             {isSubmitting ? (
                                 <Loader />
                             ) : (
-                                "Enviar mensagem"
+                                t("Enviar mensagem")
                             )}
 
                         </button>

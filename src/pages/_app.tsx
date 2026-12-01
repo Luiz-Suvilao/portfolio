@@ -1,11 +1,17 @@
 import { ThemeProviderWrapper } from '../hooks/theme';
+import { NextIntlClientProvider } from 'next-intl';
+import ptBR from '../messages/pt-BR.json';
+import en from '../messages/en.json';
 
 import '../styles/globals.scss';
 
-function MyApp({Component, pageProps}) {
+function MyApp({Component, pageProps, router}) {
+    const messages = router.locale === 'en' ? en : ptBR;
     return (
         <ThemeProviderWrapper>
-            <Component {...pageProps} />
+            <NextIntlClientProvider locale={router.locale || 'pt-BR'} messages={messages}>
+                <Component {...pageProps} />
+            </NextIntlClientProvider>
         </ThemeProviderWrapper>
     )
 }

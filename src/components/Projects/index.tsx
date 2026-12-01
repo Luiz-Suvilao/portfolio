@@ -10,12 +10,14 @@ import { projects } from "../../data/projects";
 import ProjectCard from "../ProjectCard";
 
 import styles from "./projects.module.scss";
+import { useLocaleText } from "../../hooks/locale";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Projects = ({sectionRef}: any) => {
 
     const { isDarkTheme } = useTheme();
+    const { t } = useLocaleText();
 
     useEffect(() => {
 
@@ -61,17 +63,15 @@ const Projects = ({sectionRef}: any) => {
             <div className={styles.content}>
 
                 <span className={styles.badge}>
-                    Projetos
+                    {t("Projetos")}
                 </span>
 
                 <h2 className={styles.title}>
-                    Alguns trabalhos que desenvolvi
+                    {t("Alguns trabalhos que desenvolvi")}
                 </h2>
 
                 <p className={styles.subtitle}>
-                    Projetos profissionais, freelances e aplicações pessoais
-                    desenvolvidas com foco em performance, experiência do usuário
-                    e código limpo.
+                    {t("Projetos profissionais, freelances e aplicações pessoais desenvolvidas com foco em performance, experiência do usuário e código limpo.")}
                 </p>
 
                 <div className={styles.grid}>

@@ -6,6 +6,7 @@ import { FaArrowRight, FaGithub } from "react-icons/fa";
 import { useTheme } from "../../hooks/theme";
 
 import styles from "./projectCard.module.scss";
+import { useLocaleText } from "../../hooks/locale";
 
 export interface Project {
 
@@ -42,6 +43,7 @@ interface Props{
 export default function ProjectCard({project}:Props){
 
     const {isDarkTheme}=useTheme();
+    const { t } = useLocaleText();
 
     return(
 
@@ -74,7 +76,7 @@ export default function ProjectCard({project}:Props){
 
                         <span>
 
-                            {project.role}
+                            {t(project.role)}
 
                         </span>
 
@@ -82,7 +84,7 @@ export default function ProjectCard({project}:Props){
 
                     <small>
 
-                        {project.period}
+                        {t(project.period)}
 
                     </small>
 
@@ -90,7 +92,7 @@ export default function ProjectCard({project}:Props){
 
                 <p>
 
-                    {project.description}
+                    {t(project.description)}
 
                 </p>
 
@@ -115,7 +117,7 @@ export default function ProjectCard({project}:Props){
                         target="_blank"
                     >
 
-                        Visitar
+                        {t("Visitar")}
 
                         <FaArrowRight/>
 
